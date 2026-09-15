@@ -43,7 +43,7 @@ between them; every page sends only the settings you changed with **Save to devi
 | **Data source** | The **Data source** spinner shows only the fields the chosen source uses, with a hint per source. For the Wi-Fi sources: **Phone's network**, **Device scan** and (Nightscout) **Test Nightscout**, see [Device setup](Device-setup). For *through this phone*: the bridge switch, **Pairing mode (60 s)**, the phone-side inputs and the bridge's latest reading; **Bridge details and log** opens the bridge screen. For Mi Band: the device's address and pairing state. |
 | **Display** | Units, colour thresholds, clock and date format. |
 | **Alarms** | Alarms on/off, warning and alarm thresholds, no-readings warning, volumes, repeat and snooze. |
-| **Device settings** | Device name, POSIX time zone, the commands (Refresh display, Snooze, Test warning, Test alarm, Setup mode off, Forget Mi Band key, Update firmware, Reboot, Factory reset), the raw device info and the device log streamed live while connected. |
+| **Device settings** | Device name, POSIX time zone, the commands (Refresh display, Snooze, Test warning, Test alarm, Setup mode off, Forget Mi Band key, Reset xDrip4iOS password, Update firmware, Reboot, Factory reset), the raw device info and the device log streamed live while connected. |
 
 When a newer firmware is published in the repository, the device card on the home screen says
 *Firmware update available: build …* and shows an **Update firmware** button. Nothing is

@@ -15,8 +15,8 @@
 ```
 
 - **Top line**: the time of the **last reading** (not the current time) on the left and, on the
-  right, the battery percentage and icon and the link icon — **Bluetooth** for the xDrip sources
-  (bridge or Mi Band), **Wi-Fi** for Nightscout, Dexcom Share and LibreLinkUp — black when the
+  right, the battery percentage and icon and the link icon — **Bluetooth** for the phone sources
+  (bridge, Mi Band, xDrip4iOS), **Wi-Fi** for Nightscout, Dexcom Share and LibreLinkUp — black when the
   last contact worked, red when not. A red **clock** icon appears while an alarm is snoozed. The
   percentage is left out when the line is full (12-hour time with a snoozed alarm).
 - **Band**: the value with the trend pointer to its right (two stacked pointers for the double
@@ -112,6 +112,7 @@ unconfigured device keep it awake and drain the battery much faster. Details in
   connects.
 - **xDrip Mi Band**: the app sets the clock every time the configuration is written; the POSIX
   time zone applies.
+- **xDrip4iOS**: the phone sends its time and time zone at every connection.
 - **Nightscout, Dexcom Share, LibreLinkUp**: NTP over Wi-Fi (twice a day), converted with the
   POSIX time zone string.
 - The on-board real-time clock keeps the time across sleeps and reboots.

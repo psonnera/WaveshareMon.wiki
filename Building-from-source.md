@@ -74,7 +74,10 @@ but the serial `update` command still installs the published build.
 | `PowerCycle.*` | wake classification, radio window, deep-sleep scheduling, RTC-memory status |
 | `BleObbClient.*` | OBB receiver: scan → connect → bond → Status read → Glucose/Alarm/Status-line subscriptions |
 | `BleMiBand.*` | Mi Band 2 emulation: Huami GATT services, AES authentication with xDrip's key, `BG:` alert parsing |
-| `BleSetupServer.*` | configuration GATT service used by the app |
+| `BleXdrip4iOS.*` | xDrip4iOS "M5Stack" protocol: password pairing, readings, time and units pushed by the iPhone |
+| `BleSetupServer.*` | configuration GATT service used by the app; its JSON builders, config apply and commands are shared with the web page |
+| `WebSetup.*`, `WebPage.h` | setup access point, captive portal and the single-page configuration site served in setup mode |
+| `OtaUpdate.*` | firmware update from the repository's `Binaries` folder on the app's command |
 | `WifiService.*`, `NightscoutClient.*` | Wi-Fi station (cached channel/BSSID fast join) and Nightscout polling |
 | `DexcomShareClient.*`, `LibreLinkUpClient.*` | Dexcom Share and LibreLinkUp polling, credential back-off |
 | `HttpsClient.*`, `CaRoots.h` | one HTTPS request with the embedded root-certificate bundle (shared by the three Wi-Fi sources) |

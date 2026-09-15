@@ -10,7 +10,7 @@ so a sleeping device looks exactly like a running one.
 | Source | Radio window | Wakes |
 |---|---|---|
 | xDrip / AAPS through the phone (bridge) | about 30 s: scan, connect, first notification | 15 s after the next reading is expected |
-| xDrip Mi Band | about 50 s: it must already be advertising when xDrip pushes | 12 s **before** the next reading is expected |
+| xDrip Mi Band, xDrip4iOS | about 50 s: it must already be advertising when the phone pushes | 12 s **before** the next reading is expected |
 | Nightscout, Dexcom Share, LibreLinkUp | about 40 s: Wi-Fi join and HTTPS fetch | 15 s after the next reading is expected |
 
 The window ends as soon as the source has answered, so a normal wake is much shorter than the
@@ -20,8 +20,10 @@ looks again five times a minute apart, then goes back to the 5-minute grid; the 
 shows why the last contact failed (`xDrip: not found`, `Wi-Fi: no link`, `Nightscout: HTTP 401`,
 `Dexcom: bad login`, `Libre: no data`…).
 
-Radios: the Bluetooth sources never turn Wi-Fi on, and the Wi-Fi sources start Bluetooth only in
-setup mode. The Wi-Fi join uses the remembered channel and access point, so it is quick; NTP
+Radios: the Bluetooth sources turn Wi-Fi on only for a [firmware update](Web-Flasher#updating-later-from-the-app-over-wi-fi)
+you start, and the Wi-Fi sources start Bluetooth only in setup mode. Setup mode also runs the
+open setup access point of the [browser setup page](Web-setup), which costs about as much as a
+Wi-Fi source's radio window for as long as it lasts. The Wi-Fi join uses the remembered channel and access point, so it is quick; NTP
 syncs twice a day, the real-time clock keeps the time in between.
 
 Alarms are evaluated once per wake, after the fetch. Repeat and snooze are timed on the wall
@@ -78,7 +80,7 @@ changes — but qualitatively:
 - The device is asleep almost all the time; the consumption is dominated by the radio windows
   and the e-paper refreshes (about 20 s each). A screen that changes with every reading costs
   more than one that mostly shows the same value.
-- The **Mi Band** window is the longest, and the **Wi-Fi** sources pay for a join plus a TLS
+- The **Mi Band** and **xDrip4iOS** windows are the longest, and the **Wi-Fi** sources pay for a join plus a TLS
   handshake at every wake; the **bridge** window is the shortest when the phone answers quickly.
 - Failed contacts cost: a phone out of range or a site that does not answer keeps the radio on
   for the whole window and adds the retries.

@@ -48,7 +48,7 @@ clock themselves.
 
 | Setting | Default | Shown for | Meaning |
 |---|---|---|---|
-| **Data source** | xDrip / AAPS through this phone | all | *xDrip / AAPS through this phone (Bluetooth)*, *Nightscout (Wi-Fi)*, *xDrip Mi Band (Bluetooth, no app needed)*, *Dexcom Share (Wi-Fi)* or *LibreLinkUp (Wi-Fi)*. See [xDrip over Bluetooth](xDrip-OBB), [Nightscout](Nightscout), [xDrip Mi Band](Mi-Band-2), [Dexcom Share](Dexcom-Share), [LibreLinkUp](LibreLinkUp). |
+| **Data source** | xDrip / AAPS through this phone | all | *xDrip / AAPS through this phone (Bluetooth)*, *Nightscout (Wi-Fi)*, *xDrip Mi Band (Bluetooth, no app needed)*, *Dexcom Share (Wi-Fi)*, *LibreLinkUp (Wi-Fi)* or *xDrip4iOS (Bluetooth, no app needed)*. See [xDrip over Bluetooth](xDrip-OBB), [Nightscout](Nightscout), [xDrip Mi Band](Mi-Band-2), [Dexcom Share](Dexcom-Share), [LibreLinkUp](LibreLinkUp), [xDrip4iOS](xDrip4iOS). |
 | **Display units** | mg/dl | all | mg/dl or mmol/l. Thresholds are entered in the chosen unit. |
 | **Device name** | *(empty)* | all | Optional name replacing `WaveshareMon-XXXX` (Bluetooth name and Wi-Fi host name). |
 | **Wi-Fi SSID / password** | *(empty)* | Wi-Fi sources | 2.4 GHz network. **Phone's network** fills in the network the phone is on (Android asks for the location permission for that, see [Android app](Android-app)); **Device scan** lists the networks the device itself sees, so a 5 GHz-only network or a typo shows up before anything is written. The password must be 8–63 characters (or empty for an open network). |
@@ -59,7 +59,7 @@ clock themselves.
 | **LibreLinkUp region** | *(empty)* | LibreLinkUp | Empty = found automatically from the login; otherwise `eu`, `us`, `de`, `fr`, `jp`, `ap`, `au`, `ae`, `la`, `ca` or `ru`. |
 | **LibreLinkUp app version header** | `4.16.0` | LibreLinkUp | The app version Abbott's servers demand. Raise it when the device shows `Libre: set ver X.Y.Z`. |
 | **Verify TLS certificates** | on | Wi-Fi sources | Check the server's certificate against the embedded root bundle (Google Trust Services, GlobalSign, Let's Encrypt, DigiCert, Amazon, USERTrust, Starfield). Turn off only as a last resort. |
-| **POSIX time zone** | `CET-1CEST,M3.5.0,M10.5.0/3` | all | Time zone rule for the Wi-Fi sources (the clock comes from NTP) and for Mi Band (the clock comes from the phone at each write). With the Bluetooth bridge the phone sends its time and zone. |
+| **POSIX time zone** | `CET-1CEST,M3.5.0,M10.5.0/3` | all | Time zone rule for the Wi-Fi sources (the clock comes from NTP) and for Mi Band (the clock comes from the phone at each write). With the Bluetooth bridge and with xDrip4iOS the phone sends its time and zone. |
 | **Show OBB status line** | off | through this phone | Subscribe to the bridge's optional status line (IOB/COB) and show it on the bottom line. |
 | **Yellow below / above** | 70 / 180 | all | Outside this range the value gets a **yellow** band and the graph shows yellow lines. |
 | **Red below / above** | 55 / 250 | all | Outside this range the band and the graph dots are **red**. |
@@ -80,16 +80,21 @@ Colours and alarms are described in [Display, alarms and the buttons](Display-an
 The command buttons act immediately on the device: **Refresh display**, **Snooze**, **Test
 warning** and **Test alarm** (play the sounds at the configured volumes), **Setup mode off**,
 **Forget Mi Band key** (drops the key xDrip handed over; clear the MAC in xDrip too, see
-[xDrip Mi Band](Mi-Band-2)), **Reboot** and **Factory reset** (clears all settings and Bluetooth
-bonds, then reboots into permanent setup mode).
+[xDrip Mi Band](Mi-Band-2)), **Reset xDrip4iOS password** (the next iPhone gets a fresh one, see
+[xDrip4iOS](xDrip4iOS)), **Update firmware** (see
+[Web Flasher → Updating later](Web-Flasher#updating-later-from-the-app-over-wi-fi)), **Reboot**
+and **Factory reset** (clears all settings and Bluetooth bonds, then reboots into permanent
+setup mode).
 
 ## Device info and log
 
 **Device info** shows the firmware version, name, battery percentage and voltage, Wi-Fi state
 and address, the data source, the Bluetooth link state, the last glucose value with its age, the
 uptime, the number of wakes since the last power-on and what caused the current one (boot, timer,
-BOOT or PWR button), the Bluetooth address, and in Mi Band mode whether xDrip's key is stored and
-the link state (*not paired*, *waiting*, *auth*, *connected*). The **device log** streams the
+BOOT or PWR button), the Bluetooth address, the firmware build number and the state of a firmware
+update, in Mi Band mode whether xDrip's key is stored and the link state (*not paired*,
+*waiting*, *auth*, *connected*), and in xDrip4iOS mode the link state and the password the
+device handed to the app. The **device log** streams the
 same messages as the serial console (wakes, connections, readings, alarms), stamped with the
 local time — the first place to look when something does not work.
 
@@ -101,6 +106,7 @@ its sleep/wake cycle. Then:
 - **xDrip / AAPS through this phone**: press **Bluetooth bridge** and follow
   [xDrip over Bluetooth](xDrip-OBB) to pair the device with the phone.
 - **xDrip Mi Band**: set up xDrip's Mi Band feature as described in [xDrip Mi Band](Mi-Band-2).
+- **xDrip4iOS**: add the device in xDrip4iOS as described in [xDrip4iOS](xDrip4iOS).
 - **Nightscout, Dexcom Share, LibreLinkUp**: the device connects to Wi-Fi as soon as the
   configuration is written and shows the first reading after the login; see
   [Nightscout](Nightscout), [Dexcom Share](Dexcom-Share), [LibreLinkUp](LibreLinkUp).

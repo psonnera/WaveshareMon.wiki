@@ -157,5 +157,6 @@ Arduino IDE serial monitor) showing the same log as the app's device log — wak
 first (see the top of this page). Useful commands: `status` (wake cause, link states, bonds),
 `cfg`, `log`, `refresh`, `reboot`, `factory`, `set <key> <value>` (same keys as the
 configuration JSON, e.g. `set units 1`), `set nosleep 1` (stay awake) and `sleep` (sleep now),
-`unbond` (forget the phone), `mbforget` (forget xDrip's Mi Band key), `ns` / `dx` / `llu` (fetch
+`unbond` (forget the phone), `mbforget` (forget xDrip's Mi Band key), `x4iforget` (reset the
+xDrip4iOS password), `update` / `update check` (firmware update), `ns` / `dx` / `llu` (fetch
 now), `bg 123 45` (inject a test reading), `demo`. The full list is in the repository README.
