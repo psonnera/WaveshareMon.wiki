@@ -9,13 +9,17 @@
 **Use**
 - [Device setup](Device-setup)
 - [xDrip over Bluetooth](xDrip-OBB)
+- [xDrip Mi Band](Mi-Band-2)
 - [Nightscout over Wi-Fi](Nightscout)
+- [Dexcom Share](Dexcom-Share)
+- [LibreLinkUp](LibreLinkUp)
 - [Display & alarms](Display-and-alarms)
+- [Power & buttons](Power)
 - [Troubleshooting](Troubleshooting)
 
 **Develop**
 - [Building from source](Building-from-source)
-- [OBB protocol](https://github.com/psonnera/WaveshareMon/blob/main/docs/xdrip-open-bluetooth-broadcast.md)
+- [OBB protocol](https://github.com/psonnera/WaveshareMon/blob/master/docs/xdrip-open-bluetooth-broadcast.md)
 
 ---
 Based on [M5_NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon)

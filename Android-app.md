@@ -1,51 +1,68 @@
-# The Android app: xDrip OBB
+# The Android app: WaveShareMon
 
-**xDrip OBB** is the companion Android app of WaveshareMon. It has two jobs:
+**WaveShareMon** is the companion Android app of WaveshareMon. It has one job: **configuring
+the device** — the board has no buttons for entering settings, so the data source, Wi-Fi, cloud
+accounts, thresholds and alarm settings are written to it over Bluetooth from this app. The app
+opens directly on the setup screen; see [Device setup](Device-setup). The app is in English,
+French and Italian and follows the phone's language (on Android 13 and newer you can also pick
+a language for this app alone in the system settings).
 
-1. **Device setup** — the board has no buttons for entering settings, so Wi-Fi, Nightscout,
-   thresholds and alarm settings are written to it over Bluetooth from this app. See
-   [Device setup](Device-setup).
-2. **Bluetooth glucose server** — it implements the server side of the *xDrip Open Bluetooth
-   Broadcast* (OBB) protocol, so the device can receive readings over Bluetooth **before xDrip
-   ships the feature**. It can relay the readings of an installed xDrip, or produce test values.
-   See [xDrip over Bluetooth](xDrip-OBB).
-
-![xDrip OBB main screen](images/app-main-top.png)
+For one data source, *xDrip / AAPS through this phone (Bluetooth)*, the app also runs a silent
+**Bluetooth bridge** in the background: it is the server side of the *xDrip Open Bluetooth
+Broadcast* (OBB) protocol and pushes the readings of xDrip or AndroidAPS to the device. Nothing
+on that screen needs attention once the device is paired. See
+[xDrip over Bluetooth](xDrip-OBB). For the other four sources the app is only needed for the
+setup.
 
 ## Installing
 
-Download the APK (`xDripOBB-debug.apk`) from the repository's
+Download the APK from the repository's
 [Releases page](https://github.com/psonnera/WaveshareMon/releases) and open it on the phone;
 allow the installation from unknown sources when Android asks. The app runs on Android 8 or
 later. It is not on the Play Store.
 
 On first start the app asks for the **Bluetooth** permissions (and, on Android 11 and older,
 **Location**, which Android requires for Bluetooth scanning). Grant them, otherwise the app can
-neither find the device nor act as a server.
+neither find the device nor act as a bridge. When you pick a Wi-Fi source the app offers to
+fill in the network name from the network the phone is on; Android treats that name as location
+data, so this too needs the **Location** permission. The app explains this once and remembers
+your answer; it never reads a position, and the network name only goes to the device over
+Bluetooth. Declining just means typing the name, or picking it from **Device scan**, which
+asks the device itself to list the 2.4 GHz networks it sees. The bridge also asks for the notification
+permission on Android 13 and later: its permanent notification shows the latest reading.
 
-## The main screen
+## The home screen and its pages
+
+The home screen has five cards, each with a one-line summary of the device's current state and
+a button to its page. One Bluetooth link is shared by all pages and stays up while you move
+between them; every page sends only the settings you changed with **Save to device**.
+
+| Page | What it does |
+|---|---|
+| **Connection** | **Scan** lists the devices in setup mode (`WaveshareMon-XXXX`, or `MI Band 2` in Mi Band mode); tapping one connects to it. Shows the device info (firmware, battery, source status, last reading, Bluetooth address); **Refresh** reads it again. |
+| **Data source** | The **Data source** spinner shows only the fields the chosen source uses, with a hint per source. For the Wi-Fi sources: **Phone's network**, **Device scan** and (Nightscout) **Test Nightscout**, see [Device setup](Device-setup). For *through this phone*: the bridge switch, **Pairing mode (60 s)**, the phone-side inputs and the bridge's latest reading; **Bridge details and log** opens the bridge screen. For Mi Band: the device's address and pairing state. |
+| **Display** | Units, colour thresholds, clock and date format. |
+| **Alarms** | Alarms on/off, warning and alarm thresholds, no-readings warning, volumes, repeat and snooze. |
+| **Device settings** | Device name, POSIX time zone, the commands (Refresh display, Snooze, Test warning, Test alarm, Setup mode off, Forget Mi Band key, Update firmware, Reboot, Factory reset), the raw device info and the device log streamed live while connected. |
+
+When a newer firmware is published in the repository, the device card on the home screen says
+*Firmware update available: build …* and shows an **Update firmware** button. Nothing is
+installed until you tap it; see [Web Flasher → Updating later](Web-Flasher#updating-later-from-the-app-over-wi-fi).
+
+## The Bluetooth bridge screen
 
 | Section | What it does |
 |---|---|
-| **OBB server** | Switch the Bluetooth server on or off. While it is on, the app advertises the OBB service and a permanent notification shows it is running. |
+| **Bluetooth bridge (OBB server)** | Switch the bridge on or off. While it is on, the phone advertises the OBB service, a permanent notification shows the latest reading, and the bridge restarts by itself after a phone reboot. |
 | **Pairing mode (60 s)** | Opens the window during which a new device is allowed to bond. Outside the window, unknown devices are refused. |
 | **Bonded devices** | Devices bonded with the phone, with **Forget** to remove one. |
-| **Glucose source** | *Manual*, *Simulator* or *xDrip bridge* — where the readings pushed to the device come from. |
-| **Broadcast alarms** | Push xDrip-style alarms (urgent low, low, high, …) to the device; *Send alarm* sends one for testing. |
-| **Broadcast status line** | Optional free text shown on the device's bottom line (for example IOB/COB from a loop). |
-| **WaveshareMon device setup** | Opens the setup screen. |
-| **Log** | Everything the server does, newest first. |
-
-## The device setup screen
-
-**Scan** lists the WaveshareMon devices in setup mode; tapping one connects to it. The screen
-then shows the **device info** (firmware, battery, link state, last reading), the whole
-**configuration** as editable fields, **command** buttons (refresh, snooze, test sounds, reboot,
-factory reset) and the **device log**. The settings themselves are described in
-[Device setup](Device-setup).
+| **Readings from** | The three inputs, any combination: **xDrip+ Broadcast Service API** (xDrip: *Settings › Inter-app settings › Broadcast Service API*), **AndroidAPS status broadcast** (AAPS: *Config Builder › Synchronization › Samsung Tizen*) and **xDrip+ Compatible Broadcast** (xDrip: *Settings › Inter-app settings › Broadcast locally*; add `com.psonnera.xdripobb` if *Identify receiver* is set). Readings arriving through several inputs are de-duplicated on their timestamp. **Ask xDrip now** requests the latest reading. |
+| **Forward xDrip alerts to the device** | xDrip's alerts (urgent low, low, high, …) are pushed to the device and shown on its bottom line. |
+| **Forward the IOB / COB status line** | The IOB/COB line of xDrip or AAPS is pushed to the device's bottom line (needs *Show OBB status line* on the device). |
+| **Log** | Everything the bridge does, newest first. |
 
 ## Once xDrip integrates the protocol
 
-The Bluetooth server part of this app is written to be moved into xDrip. When xDrip ships its
-own *Open Bluetooth Broadcast* setting, the device will connect to xDrip directly and this app
-will only be needed for the device setup screen.
+The bridge is written to be moved into xDrip. When xDrip ships its own *Open Bluetooth
+Broadcast* setting, the device will connect to xDrip directly and this app will only be needed
+for the setup screen.

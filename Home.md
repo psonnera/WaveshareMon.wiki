@@ -2,7 +2,7 @@
 
 A small **e-paper glucose monitor** for the bedside table or the desk, built on the
 **Waveshare ESP32-S3-ePaper-1.54G** (ESP32-S3, 1.54" four-colour e-paper, 200×200 pixels,
-LiPo battery). It shows the current glucose, trend arrow, delta, reading age, a 4-hour graph and
+LiPo battery). It shows the current glucose, trend arrow, delta, reading age, a 2-hour graph and
 raises high/low alarms.
 
 ![WaveshareMon main screen](images/waveshare-main.jpg)
@@ -16,11 +16,12 @@ raises high/low alarms.
 
 - **Big value** with a yellow band (warning range) or red band (alarm range), struck through
   when the reading is stale.
-- **Trend arrow, delta and age**, a **4-hour graph** with the threshold lines.
+- **Trend arrow, delta and age**, a **2-hour graph** with the threshold lines.
 - **Alarms** for low/high/no readings on the built-in speaker, with increasing snooze on the
   **BOOT** button.
-- **Battery powered**: the e-paper keeps its image without power, so the screen is only
-  refreshed when something changes.
+- **Battery powered**: the device sleeps between readings and wakes every 5 minutes for a few
+  seconds to fetch the next one; the e-paper keeps its image without power, so the screen is
+  only refreshed when something changes. See [Power & buttons](Power).
 
 ## Data sources
 
@@ -28,17 +29,21 @@ Chosen from the Android app during [Device setup](Device-setup):
 
 | Source | How | Page |
 |---|---|---|
-| **xDrip (Bluetooth)** | The phone is a Bluetooth LE server (*xDrip Open Bluetooth Broadcast*); the device connects to it, bonds once and receives every reading as a push. No Wi-Fi, no cloud. | [xDrip over Bluetooth](xDrip-OBB) |
+| **xDrip / AAPS through the phone (Bluetooth)** | The phone is a Bluetooth LE server (*xDrip Open Bluetooth Broadcast*: the app's *Bluetooth bridge*, fed by xDrip or AndroidAPS); the device connects to it, bonds once and receives every reading as a push. No Wi-Fi, no cloud. | [xDrip over Bluetooth](xDrip-OBB) |
 | **Nightscout (Wi-Fi)** | The device polls your Nightscout site every 5 minutes, and shows IOB/COB on the bottom line. | [Nightscout](Nightscout) |
+| **xDrip Mi Band (Bluetooth, no app needed)** | The device poses as a *Mi Band 2*; xDrip's built-in Mi Band support pushes every reading to it. Nothing but xDrip runs on the phone. | [xDrip Mi Band](Mi-Band-2) |
+| **Dexcom Share (Wi-Fi)** | The device logs into Dexcom Share with the sensor user's own account and polls the latest values. | [Dexcom Share](Dexcom-Share) |
+| **LibreLinkUp (Wi-Fi)** | The device logs into LibreLinkUp with a follower account and polls the latest value. | [LibreLinkUp](LibreLinkUp) |
 
 ## What you need
 
 - A **Waveshare ESP32-S3-ePaper-1.54G** board (with or without the optional battery/case).
 - A computer with **Chrome or Edge** to flash the firmware from the [Web Flasher](Web-Flasher).
-- An **Android phone** with the companion **xDrip OBB** app ([Android app](Android-app)) — it
-  is used to configure the device (the board has no buttons for that) and, until xDrip ships
-  the Open Bluetooth Broadcast feature, to serve readings from xDrip to the device.
-- For Nightscout: a **2.4 GHz Wi-Fi** network and a Nightscout site with an access token.
+- An **Android phone** with the companion **WaveShareMon** app ([Android app](Android-app)) —
+  it configures the device (the board has no buttons for that) and, for the *through the phone*
+  source, relays the readings of xDrip or AndroidAPS over Bluetooth.
+- For the Wi-Fi sources: a **2.4 GHz Wi-Fi** network and a Nightscout site with an access
+  token, a Dexcom account with at least one follower, or a LibreLinkUp follower account.
 
 ## Pages
 
@@ -46,15 +51,19 @@ Chosen from the Android app during [Device setup](Device-setup):
 - **[The Android app](Android-app)**
 - **[Device setup](Device-setup)**
 - **[xDrip over Bluetooth](xDrip-OBB)**
+- **[xDrip Mi Band](Mi-Band-2)**
 - **[Nightscout over Wi-Fi](Nightscout)**
-- **[Display, alarms and the BOOT button](Display-and-alarms)**
+- **[Dexcom Share](Dexcom-Share)**
+- **[LibreLinkUp](LibreLinkUp)**
+- **[Display, alarms and the buttons](Display-and-alarms)**
+- **[Power & buttons](Power)**
 - **[Troubleshooting](Troubleshooting)**
 - **[Building from source](Building-from-source)**
 
 ## License & credits
 
 Copyright © 2026 Patrick Sonnerat, released under the **GNU GPL v3**
-([full text](https://github.com/psonnera/WaveshareMon/blob/main/LICENSE)).
+([full text](https://github.com/psonnera/WaveshareMon/blob/master/LICENSE)).
 **Not a medical device** — never rely on it for treatment decisions.
 
 WaveshareMon builds on other free software:
@@ -62,16 +71,20 @@ WaveshareMon builds on other free software:
 - **[M5_NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon)** by Martin Lukasek
   (GPL v3) — Nightscout data path, alarm tone patterns and snooze behaviour.
 - **[M5Stack_xDripMon](https://github.com/psonnera/M5Stack_xDripMon)** (GPL v3) — glucose
-  state, alarms, configuration and time handling.
+  state, alarms, configuration, time handling and the Mi Band 2 emulation.
 - **[xDrip+](https://github.com/NightscoutFoundation/xDrip)** (Nightscout Foundation,
   GPL v3) — the Open Bluetooth Broadcast protocol is designed for it; the trend enum follows
-  its conventions.
+  its conventions; the Mi Band protocol follows its Mi Band code (the Huami protocol was
+  reverse-engineered by the [Gadgetbridge](https://gadgetbridge.org/) project).
 - **IoT Icon Set 16x16** by Artur Funk (GPL v3) — status-bar icons.
+- The Dexcom Share and LibreLinkUp clients follow the endpoints used by
+  [pydexcom](https://github.com/gagebenne/pydexcom), share2nightscout-bridge and
+  [nightscout-librelink-up](https://github.com/timoschlueter/nightscout-librelink-up).
 
 Libraries: [NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino) (Apache-2.0),
 [GxEPD2](https://github.com/ZinggJM/GxEPD2) by Jean-Marc Zingg (GPL v3),
 [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library) (BSD),
-[ArduinoJson](https://arduinojson.org/) (MIT),
+[ArduinoJson](https://arduinojson.org/) (MIT), mbedTLS (Apache-2.0, part of ESP-IDF),
 [ESP Web Tools](https://esphome.github.io/esp-web-tools/) (Apache-2.0).
 
 The full source code is available at

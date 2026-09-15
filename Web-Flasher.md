@@ -26,6 +26,23 @@ click on the Start button > Device Manager) that a **USB Serial Device (COMx)** 
 > then release it: the chip starts in download mode and shows up as a serial port. Try another
 > cable or USB port if it still does not appear.
 
+## When the port exists: timing matters
+
+The board's USB port **only exists while the firmware is awake**. A configured device sleeps
+between readings and its port disappears with it, so a flash prepared while the device is
+awake can find **no port any more when the transfer starts**. Flash in one of these situations
+and start the transfer as soon as the port appears:
+
+- **right after a cold boot** (plugging in, or the restart after a flash): the device stays
+  awake for **10 minutes** and shows `Setup: WaveshareMon-XXXX` on the bottom line meanwhile;
+- **right after a short press on PWR** (awake for about half a minute, so be quick) or after
+  holding **BOOT for 3 seconds** (setup mode, 10 minutes);
+- **in download mode** (BOOT held while plugging in): the port stays until the board is reset.
+
+Once the transfer runs the chip is out of the firmware and cannot fall asleep. A board whose
+transfer was interrupted has no valid firmware but keeps its port (the ROM bootloader stays
+up): simply flash again.
+
 ## Flash the firmware
 
 1. Open the Web Flasher page: **https://psonnera.github.io/WaveshareMon/Flasher/**
@@ -44,6 +61,27 @@ click on the Start button > Device Manager) that a **USB Serial Device (COMx)** 
    its configuration.
 
 Continue with the **[Android app](Android-app)** and **[Device setup](Device-setup)**.
+
+## Updating later: from the app, over Wi-Fi
+
+The cable is only needed once. Afterwards the device updates itself from this repository, but
+**only when you ask**: the device never downloads anything on its own.
+
+1. While the app is connected it compares the device's build number with the newest one in the
+   repository (once an hour). A newer build shows on the home screen as *Firmware update
+   available: build …* with an **Update firmware** button (the same command is on the
+   **Device settings** page).
+2. Tap it. A device that reads its glucose over **Bluetooth** (xDrip through the phone, Mi Band)
+   asks for a **Wi-Fi network** first: it joins it for the download only and is back on
+   Bluetooth after the restart. The network stays stored, so the next update needs no typing. A
+   Wi-Fi source uses its own network.
+3. The app follows the device: *waiting for Wi-Fi*, *checking*, *updating 40 %* … and reports
+   the result. The download takes about half a minute; the device then restarts (setup mode stays
+   on for 10 minutes, as after any restart) with its settings and pairing untouched.
+
+On battery the device needs **30 % or more** to install; below that, plug the USB cable in first.
+The update keeps the previous firmware in a second flash slot, so a failed download changes
+nothing. See [Troubleshooting](Troubleshooting#firmware-update) for the failure messages.
 
 ## Flashing from the command line (esptool)
 

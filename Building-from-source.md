@@ -12,9 +12,10 @@ is for those who want to compile the firmware or the Android app themselves.
 - The **esp32** board package by Espressif, version **2.0.16** (Boards Manager URL
   `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`).
   The 3.x core is not used yet.
-- Libraries (Library Manager): **NimBLE-Arduino 2.x** (tested with 2.3.2 — 1.x does not
+- Libraries (Library Manager): **NimBLE-Arduino 2.x** (built with 2.3.2 — 1.x does not
   compile), **GxEPD2** (tested with 1.6.9; accept its dependencies Adafruit GFX and Adafruit
-  BusIO), **ArduinoJson 7**.
+  BusIO), **ArduinoJson 7**. **mbedTLS** (AES for the Mi Band authentication, TLS for the cloud
+  sources) is part of the ESP32 core; nothing to install.
 
 ### Board settings
 
@@ -32,7 +33,14 @@ is for those who want to compile the firmware or the Android app themselves.
 Get the source (`git clone https://github.com/psonnera/WaveshareMon.git` or the ZIP from the
 green **Code** button; keep the folder named `WaveshareMon`), open `WaveshareMon.ino`, pick the
 board's port and **Upload**. If the upload fails to find the port after the board resets, use
-the `dfu` serial command or hold BOOT while plugging the board in, then upload again.
+the `dfu` serial command or hold BOOT while plugging the board in, then upload again. A
+configured board sleeps between readings and has no USB port while asleep: press **PWR** or hold
+**BOOT** 3 s first, or type `set nosleep 1` on the serial console to keep it awake while you
+work (`set nosleep 0` or `sleep` to go back). Compiling takes about a minute, longer than the
+awake window of a PWR press: with the IDE, compile first (**Verify**), then wake the board and
+upload. `Scripts\build.ps1 -Port COMx` waits for the port after compiling (up to 10 minutes)
+and flashes the moment it appears. See
+[Web Flasher](Web-Flasher#when-the-port-exists-timing-matters).
 
 ### Command line (Windows)
 
@@ -51,16 +59,28 @@ Scripts\build.ps1 -DebugLevel debug -ExtraFlags "-DCONFIG_BT_NIMBLE_LOG_LEVEL=0"
 See `Scripts/README.md` in the repository for the prerequisites (`arduino-cli core install
 esp32:esp32@2.0.16`, `arduino-cli lib install NimBLE-Arduino GxEPD2 ArduinoJson`).
 
+**Build number and updates.** `Binaries\WS_ePaper154G\update.inf` holds the build number
+(`YYYYMMDDnn`). The script compiles it into the firmware as `WSMON_BUILD`; `-Release` bumps it.
+The app compares a connected device's number with the `update.inf` published in the repository
+(branch `master`), so a pushed release build is what devices are offered as an update. A
+firmware built without the script reports build 0 and is never offered an update automatically,
+but the serial `update` command still installs the published build.
+
 ### Source layout
 
 | File | Role |
 |---|---|
-| `WaveshareMon.ino` | setup/loop, BOOT button, setup-mode window |
+| `WaveshareMon.ino` | setup/loop, BOOT and PWR buttons, Bluetooth bring-up per source |
+| `PowerCycle.*` | wake classification, radio window, deep-sleep scheduling, RTC-memory status |
 | `BleObbClient.*` | OBB receiver: scan → connect → bond → Status read → Glucose/Alarm/Status-line subscriptions |
+| `BleMiBand.*` | Mi Band 2 emulation: Huami GATT services, AES authentication with xDrip's key, `BG:` alert parsing |
 | `BleSetupServer.*` | configuration GATT service used by the app |
-| `WifiService.*`, `NightscoutClient.*` | Wi-Fi station and Nightscout polling |
+| `WifiService.*`, `NightscoutClient.*` | Wi-Fi station (cached channel/BSSID fast join) and Nightscout polling |
+| `DexcomShareClient.*`, `LibreLinkUpClient.*` | Dexcom Share and LibreLinkUp polling, credential back-off |
+| `HttpsClient.*`, `CaRoots.h` | one HTTPS request with the embedded root-certificate bundle (shared by the three Wi-Fi sources) |
+| `SessionCache.*` | Dexcom / LibreLinkUp sessions kept in NVS across sleeps and reboots |
 | `EpdUi.*` | GxEPD2 + Adafruit GFX rendering of the screen |
-| `GlucoseState.*`, `Alarms.*`, `AppConfig.*`, `TimeService.*`, `Log.*`, `DebugInject.*` | glucose history, alarms, settings (NVS), clock/RTC, log, serial commands |
+| `GlucoseState.*`, `Alarms.*`, `AppConfig.*`, `TimeService.*`, `Log.*`, `DebugInject.*` | glucose history, alarms, settings (NVS), clock/RTC/NTP, log, serial commands |
 | `Audio.*`, `Battery.*` | ES8311 codec + I2S tones, LiPo voltage |
 | `docs/xdrip-open-bluetooth-broadcast.md` | the OBB protocol specification |
 
@@ -76,13 +96,20 @@ gradlew.bat assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The OBB server code (`obb/` package: `ObbProtocol`, `ObbReading`, `ObbAlarm`,
-`OpenBroadcastService`) depends only on the Android framework and has JUnit tests; it is meant
-to be moved into xDrip as is. The Android emulator cannot be used for Bluetooth tests: its
-virtual controller advertises but nothing can connect to it.
+`ui/` holds the home screen (`MainActivity`) and its pages (`ConnectionActivity`,
+`SourceActivity`, `DisplayActivity`/`AlarmsActivity` on `PageActivity`, `DeviceActivity`,
+`BridgeActivity`), `setup/` the BLE client (`DeviceSetupClient`), the shared `DeviceSession`
+and the field definitions (`ConfigFields`, `ConfigForm`), `wifi/` the SSID prefill, its consent
+flow and the Nightscout test (`CurrentWifi`, `SsidAutofill`, `NightscoutTest`). In `obb/` the protocol part (`ObbProtocol`, `ObbReading`,
+`ObbAlarm`, `OpenBroadcastService`) depends only on the Android framework and is meant to be
+moved into xDrip as is; `XdripApi`, the three broadcast receivers, `ObbPrefs` and `BootReceiver`
+are app-only plumbing. The Android emulator cannot be used for Bluetooth tests: its virtual
+controller advertises but nothing can connect to it.
 
 ## Serial console
 
-115200 baud on the USB port. Commands: `status`, `cfg`, `set <key> <value>` (same keys as the
-BLE configuration JSON), `bg <mgdl> [angle]`, `demo`, `time <h> <m>`, `setup on|off`,
-`refresh`, `warn`, `alarm`, `snooze`, `ns`, `log`, `reboot`, `dfu`, `factory`.
+115200 baud on the USB port. Commands: `bg <mgdl> [angle]`, `demo`, `time <h> <m>`, `status`,
+`cfg`, `set <key> <value>` (same keys as the BLE configuration JSON, plus `dbg`, `nosleep`,
+`sc`), `setup on|off`, `refresh`, `warn`, `alarm`, `snooze`, `ns`, `dx`, `llu` (fetch now),
+`sleep` (end the awake period now), `log`, `btn`, `rtc`, `unbond`, `mbforget`, `poweroff`,
+`reboot`, `dfu`, `factory`. The full list with explanations is in the repository README.

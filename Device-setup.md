@@ -1,80 +1,104 @@
 # Device setup
 
 Everything is configured **from the Android app over Bluetooth** — the board has no navigation
-buttons and no web page. The only control on the device is the **BOOT** button.
+buttons and no web page. The only controls on the device are the **BOOT** and **PWR** buttons.
 
 ## Setup mode
 
 The device accepts a setup connection only while it is in **setup mode**, during which it
 advertises its name (`WaveshareMon-XXXX`, the last four digits come from the Bluetooth
-address) and the bottom line of the screen reads `Setup: WaveshareMon-XXXX`. Setup mode is
-active:
+address; `MI Band 2` in Mi Band mode) and the bottom line of the screen reads
+`Setup: WaveshareMon-XXXX`. Setup mode is active:
 
 - **permanently** while the device has never been configured (after flashing with *Erase
   device*, or after a factory reset);
-- for **10 minutes after every power-on or reboot**;
+- for **10 minutes after every power-on or reboot** (a cold boot, not a wake from sleep);
 - after **holding BOOT for 3 seconds** (hold it again for 3 seconds to leave setup mode).
 
-While the setup app is connected, the Bluetooth link to xDrip is paused: a phone cannot hold
-both links at the same time. It resumes as soon as you disconnect.
+In setup mode the device stays awake instead of sleeping between readings (see
+[Power & buttons](Power)); every read or write from the app keeps it awake a minute longer. The
+10-minute window closes on schedule even if the phone still holds an idle Bluetooth link (Android
+opens one to every bonded device after a phone reboot); only the app's reads and writes extend it. While
+the setup app is connected, the Bluetooth link to the bridge is paused: a phone cannot hold both
+links at the same time. It resumes as soon as you disconnect.
 
 ## Connecting from the app
 
-1. Open **xDrip OBB → WaveshareMon device setup** and press **Scan**. Devices in setup mode
-   are listed with their name, address and signal strength.
+1. Open **WaveShareMon** and press **Scan**. Devices in setup mode are listed with their name,
+   address and signal strength.
 2. Tap the device. The app connects, reads the **device info** and then the **configuration**.
 3. The configuration is protected: the first time, Android asks to **pair** with the device.
    Confirm the *Pairing request* — on Android 11 it asks **twice** in a row, and both prompts
    must be confirmed within 30 seconds (see [Troubleshooting](Troubleshooting#pairing-prompts)).
    The bond is kept, later connections need no confirmation.
-4. Edit the fields and press **Write config**. Only the changed settings are sent; the device
-   saves and applies them at once (Wi-Fi reconnects, the display refreshes).
+4. Choose the **Data source**: the screen keeps only the fields that source uses and shows a
+   hint for it. Edit the fields and press **Save to device**. Only the changed settings are sent; the
+   device saves and applies them at once (Wi-Fi reconnects, the display refreshes).
 
-The Wi-Fi password and the Nightscout token are never read back from the device: an empty field
-keeps the stored secret, a new value replaces it.
+Passwords and tokens are never read back from the device: the field says *(stored, leave empty
+to keep)* when one is saved, an empty field keeps it, a new value replaces it.
+
+Every save also sends the **phone's clock** to the device. This is the only time source
+in Mi Band mode (the on-board real-time clock keeps it afterwards); the other sources set the
+clock themselves.
 
 ## The settings
 
-| Setting | Default | Meaning |
-|---|---|---|
-| **Data source** | OBB (BLE from xDrip) | *OBB (BLE from xDrip)* or *Nightscout (Wi-Fi)*. See [xDrip over Bluetooth](xDrip-OBB) and [Nightscout](Nightscout). |
-| **Display units** | mg/dl | mg/dl or mmol/l. Thresholds are entered in the chosen unit. |
-| **Device name** | *(empty)* | Optional name replacing `WaveshareMon-XXXX` (Bluetooth name and Wi-Fi host name). |
-| **Wi-Fi SSID / password** | *(empty)* | 2.4 GHz network for the Nightscout source. |
-| **Nightscout URL / token** | *(empty)* | `https://your-site.example.com` and an access token with the *readable* role. |
-| **POSIX time zone** | `CET-1CEST,M3.5.0,M10.5.0/3` | Time zone rule used with Nightscout (the clock then comes from NTP). With xDrip the phone sends its time and zone. |
-| **Show OBB status line** | off | Subscribe to xDrip's optional status line (IOB, basal…) and show it on the bottom line. |
-| **Yellow below / above** | 70 / 180 | Outside this range the value gets a **yellow** band and the graph shows yellow lines. |
-| **Red below / above** | 55 / 250 | Outside this range the band and the graph dots are **red**. |
-| **Alarms enabled** | on | Master switch for the sounds below. |
-| **Warning low / high** | 70 / 180 | Sounds the short *warning* beeps. |
-| **Alarm low / high** | 55 / 250 | Sounds the long *alarm* tone. |
-| **No readings warning (min)** | 30 | Warns when no reading arrived for this long. |
-| **Warning / alarm volume** | 30 / 80 | 0–100. |
-| **Alarm repeat (min)** | 5 | An active alarm sounds again after this delay until snoozed or cleared. |
-| **Snooze (min)** | 30 | Duration of one BOOT press; repeated presses multiply it. |
-| **24-hour clock** | on | Time format of the reading time in the top-left corner. |
-| **Date day.month** | on | Date format (d.m. or m/d). |
+| Setting | Default | Shown for | Meaning |
+|---|---|---|---|
+| **Data source** | xDrip / AAPS through this phone | all | *xDrip / AAPS through this phone (Bluetooth)*, *Nightscout (Wi-Fi)*, *xDrip Mi Band (Bluetooth, no app needed)*, *Dexcom Share (Wi-Fi)* or *LibreLinkUp (Wi-Fi)*. See [xDrip over Bluetooth](xDrip-OBB), [Nightscout](Nightscout), [xDrip Mi Band](Mi-Band-2), [Dexcom Share](Dexcom-Share), [LibreLinkUp](LibreLinkUp). |
+| **Display units** | mg/dl | all | mg/dl or mmol/l. Thresholds are entered in the chosen unit. |
+| **Device name** | *(empty)* | all | Optional name replacing `WaveshareMon-XXXX` (Bluetooth name and Wi-Fi host name). |
+| **Wi-Fi SSID / password** | *(empty)* | Wi-Fi sources | 2.4 GHz network. **Phone's network** fills in the network the phone is on (Android asks for the location permission for that, see [Android app](Android-app)); **Device scan** lists the networks the device itself sees, so a 5 GHz-only network or a typo shows up before anything is written. The password must be 8–63 characters (or empty for an open network). |
+| **Nightscout URL / token** | *(empty)* | Nightscout | `https://your-site.example.com` and an access token with the *readable* role (empty when the site needs none). **Test Nightscout** fetches the latest reading from the phone with what you typed, so a wrong address or token is caught before the device tries. The app strips spaces from the address (phone keyboards like to turn a dot into a space). |
+| **Dexcom account / password** | *(empty)* | Dexcom Share | The sensor user's own Dexcom login (email or phone number), not a follower's. |
+| **Dexcom region** | Outside USA | Dexcom Share | *USA*, *Outside USA* or *Japan* — which Share server the device logs into. |
+| **LibreLinkUp email / password** | *(empty)* | LibreLinkUp | A LibreLinkUp **follower** account invited from the patient's LibreLink app. |
+| **LibreLinkUp region** | *(empty)* | LibreLinkUp | Empty = found automatically from the login; otherwise `eu`, `us`, `de`, `fr`, `jp`, `ap`, `au`, `ae`, `la`, `ca` or `ru`. |
+| **LibreLinkUp app version header** | `4.16.0` | LibreLinkUp | The app version Abbott's servers demand. Raise it when the device shows `Libre: set ver X.Y.Z`. |
+| **Verify TLS certificates** | on | Wi-Fi sources | Check the server's certificate against the embedded root bundle (Google Trust Services, GlobalSign, Let's Encrypt, DigiCert, Amazon, USERTrust, Starfield). Turn off only as a last resort. |
+| **POSIX time zone** | `CET-1CEST,M3.5.0,M10.5.0/3` | all | Time zone rule for the Wi-Fi sources (the clock comes from NTP) and for Mi Band (the clock comes from the phone at each write). With the Bluetooth bridge the phone sends its time and zone. |
+| **Show OBB status line** | off | through this phone | Subscribe to the bridge's optional status line (IOB/COB) and show it on the bottom line. |
+| **Yellow below / above** | 70 / 180 | all | Outside this range the value gets a **yellow** band and the graph shows yellow lines. |
+| **Red below / above** | 55 / 250 | all | Outside this range the band and the graph dots are **red**. |
+| **Alarms enabled** | on | all | Master switch for the sounds below. |
+| **Warning low / high** | 70 / 180 | all | Sounds the short *warning* beeps. |
+| **Alarm low / high** | 55 / 250 | all | Sounds the long *alarm* tone. |
+| **No readings warning (min)** | 15 | all | Warns when no reading arrived for this long (the value reads `---` from 12 minutes). |
+| **Warning / alarm volume** | 30 / 80 | all | 0–100. |
+| **Alarm repeat (min)** | 5 | all | An active alarm sounds again after this delay until snoozed or cleared (the device wakes for it). |
+| **Snooze (min)** | 30 | all | Duration of one BOOT press; repeated presses multiply it. |
+| **24-hour clock** | on | all | Time format of the reading time in the top-left corner. |
+| **Date day.month** | on | all | Date format (d.m. or m/d). |
 
-Colours and alarms are described in [Display, alarms and the BOOT button](Display-and-alarms).
+Colours and alarms are described in [Display, alarms and the buttons](Display-and-alarms).
 
 ## Commands
 
 The command buttons act immediately on the device: **Refresh display**, **Snooze**, **Test
 warning** and **Test alarm** (play the sounds at the configured volumes), **Setup mode off**,
-**Reboot** and **Factory reset** (clears all settings and Bluetooth bonds, then reboots into
-permanent setup mode).
+**Forget Mi Band key** (drops the key xDrip handed over; clear the MAC in xDrip too, see
+[xDrip Mi Band](Mi-Band-2)), **Reboot** and **Factory reset** (clears all settings and Bluetooth
+bonds, then reboots into permanent setup mode).
 
 ## Device info and log
 
 **Device info** shows the firmware version, name, battery percentage and voltage, Wi-Fi state
-and address, the data source, the Bluetooth link state, the last glucose value with its age and
-the uptime. The **device log** streams the same messages as the serial console (connections,
-readings, alarms) — the first place to look when something does not work.
+and address, the data source, the Bluetooth link state, the last glucose value with its age, the
+uptime, the number of wakes since the last power-on and what caused the current one (boot, timer,
+BOOT or PWR button), the Bluetooth address, and in Mi Band mode whether xDrip's key is stored and
+the link state (*not paired*, *waiting*, *auth*, *connected*). The **device log** streams the
+same messages as the serial console (wakes, connections, readings, alarms), stamped with the
+local time — the first place to look when something does not work.
 
 ## After the setup
 
-- **xDrip source**: leave setup mode (or wait for it to time out) and follow
-  [xDrip over Bluetooth](xDrip-OBB) to pair the device with the phone's glucose server.
-- **Nightscout source**: the device connects to Wi-Fi as soon as the configuration is written
-  and shows the first reading within a few seconds; see [Nightscout](Nightscout).
+Leave setup mode (**Setup mode off**, hold BOOT 3 s, or wait 10 minutes): the device then starts
+its sleep/wake cycle. Then:
+
+- **xDrip / AAPS through this phone**: press **Bluetooth bridge** and follow
+  [xDrip over Bluetooth](xDrip-OBB) to pair the device with the phone.
+- **xDrip Mi Band**: set up xDrip's Mi Band feature as described in [xDrip Mi Band](Mi-Band-2).
+- **Nightscout, Dexcom Share, LibreLinkUp**: the device connects to Wi-Fi as soon as the
+  configuration is written and shows the first reading after the login; see
+  [Nightscout](Nightscout), [Dexcom Share](Dexcom-Share), [LibreLinkUp](LibreLinkUp).
