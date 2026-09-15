@@ -5,8 +5,8 @@ tablet — without the Android app. While the device is in [setup mode](Device-s
 it runs a small **Wi-Fi access point** and a configuration page.
 
 > The Android app is still needed for one source: *xDrip / AAPS through the phone*, whose
-> Bluetooth bridge lives in the app. Nightscout, Dexcom Share, LibreLinkUp and xDrip Mi Band
-> work fully from the browser.
+> Bluetooth bridge lives in the app. Nightscout, Dexcom Share, LibreLinkUp, xDrip Mi Band and
+> [xDrip4iOS](xDrip4iOS) work fully from the browser.
 
 ## Opening the page
 

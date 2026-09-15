@@ -34,6 +34,7 @@ Chosen from the Android app during [Device setup](Device-setup):
 | **xDrip Mi Band (Bluetooth, no app needed)** | The device poses as a *Mi Band 2*; xDrip's built-in Mi Band support pushes every reading to it. Nothing but xDrip runs on the phone. | [xDrip Mi Band](Mi-Band-2) |
 | **Dexcom Share (Wi-Fi)** | The device logs into Dexcom Share with the sensor user's own account and polls the latest values. | [Dexcom Share](Dexcom-Share) |
 | **LibreLinkUp (Wi-Fi)** | The device logs into LibreLinkUp with a follower account and polls the latest value. | [LibreLinkUp](LibreLinkUp) |
+| **xDrip4iOS (Bluetooth, no app needed)** | For iPhones: the device speaks the *M5Stack* protocol of xDrip4iOS, which pushes every reading to it. Set up from a computer, no Android phone at all. | [xDrip4iOS](xDrip4iOS) |
 
 ## What you need
 
@@ -43,7 +44,7 @@ Chosen from the Android app during [Device setup](Device-setup):
   companion **WaveShareMon** app ([Android app](Android-app)), or **any browser** — the device
   opens a Wi-Fi setup page while in setup mode ([Setup from a browser](Web-setup)). The
   *through the phone* source needs the Android app in any case: its Bluetooth bridge relays the
-  readings of xDrip or AndroidAPS.
+  readings of xDrip or AndroidAPS. iPhone users take the [xDrip4iOS](xDrip4iOS) source.
 - For the Wi-Fi sources: a **2.4 GHz Wi-Fi** network and a Nightscout site with an access
   token, a Dexcom account with at least one follower, or a LibreLinkUp follower account.
 
@@ -58,6 +59,7 @@ Chosen from the Android app during [Device setup](Device-setup):
 - **[Nightscout over Wi-Fi](Nightscout)**
 - **[Dexcom Share](Dexcom-Share)**
 - **[LibreLinkUp](LibreLinkUp)**
+- **[xDrip4iOS](xDrip4iOS)**
 - **[Display, alarms and the buttons](Display-and-alarms)**
 - **[Power & buttons](Power)**
 - **[Troubleshooting](Troubleshooting)**

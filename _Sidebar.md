@@ -11,6 +11,7 @@
 - [Device setup](Device-setup)
 - [xDrip over Bluetooth](xDrip-OBB)
 - [xDrip Mi Band](Mi-Band-2)
+- [xDrip4iOS](xDrip4iOS)
 - [Nightscout over Wi-Fi](Nightscout)
 - [Dexcom Share](Dexcom-Share)
 - [LibreLinkUp](LibreLinkUp)
