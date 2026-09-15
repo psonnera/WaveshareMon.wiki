@@ -1,14 +1,16 @@
 # Device setup
 
-Everything is configured **from the Android app over Bluetooth** — the board has no navigation
-buttons and no web page. The only controls on the device are the **BOOT** and **PWR** buttons.
+Everything is configured **from the Android app over Bluetooth**, or from any browser through
+the device's own Wi-Fi setup page ([Setup from a browser](Web-setup)) — the board has no
+navigation buttons. The only controls on the device are the **BOOT** and **PWR** buttons. This
+page describes the app; the browser page offers the same settings.
 
 ## Setup mode
 
 The device accepts a setup connection only while it is in **setup mode**, during which it
 advertises its name (`WaveshareMon-XXXX`, the last four digits come from the Bluetooth
-address; `MI Band 2` in Mi Band mode) and the bottom line of the screen reads
-`Setup: WaveshareMon-XXXX`. Setup mode is active:
+address; `MI Band 2` in Mi Band mode), runs its Wi-Fi setup access point, and the bottom line of
+the screen reads `Setup: WaveshareMon-XXXX`. Setup mode is active:
 
 - **permanently** while the device has never been configured (after flashing with *Erase
   device*, or after a factory reset);

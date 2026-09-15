@@ -5,6 +5,7 @@
 **Install**
 - [Web Flasher](Web-Flasher)
 - [Android app](Android-app)
+- [Setup from a browser](Web-setup)
 
 **Use**
 - [Device setup](Device-setup)

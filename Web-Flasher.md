@@ -60,7 +60,8 @@ up): simply flash again.
 6. The board restarts, shows a splash screen with its name (`WaveshareMon-XXXX`) and waits for
    its configuration.
 
-Continue with the **[Android app](Android-app)** and **[Device setup](Device-setup)**.
+Continue with the **[Android app](Android-app)** and **[Device setup](Device-setup)**, or, without
+an Android phone, with **[Setup from a browser](Web-setup)**.
 
 ## Updating later: from the app, over Wi-Fi
 

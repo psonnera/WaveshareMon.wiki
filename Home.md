@@ -39,9 +39,11 @@ Chosen from the Android app during [Device setup](Device-setup):
 
 - A **Waveshare ESP32-S3-ePaper-1.54G** board (with or without the optional battery/case).
 - A computer with **Chrome or Edge** to flash the firmware from the [Web Flasher](Web-Flasher).
-- An **Android phone** with the companion **WaveShareMon** app ([Android app](Android-app)) —
-  it configures the device (the board has no buttons for that) and, for the *through the phone*
-  source, relays the readings of xDrip or AndroidAPS over Bluetooth.
+- To configure it (the board has no buttons for that): either an **Android phone** with the
+  companion **WaveShareMon** app ([Android app](Android-app)), or **any browser** — the device
+  opens a Wi-Fi setup page while in setup mode ([Setup from a browser](Web-setup)). The
+  *through the phone* source needs the Android app in any case: its Bluetooth bridge relays the
+  readings of xDrip or AndroidAPS.
 - For the Wi-Fi sources: a **2.4 GHz Wi-Fi** network and a Nightscout site with an access
   token, a Dexcom account with at least one follower, or a LibreLinkUp follower account.
 
@@ -49,6 +51,7 @@ Chosen from the Android app during [Device setup](Device-setup):
 
 - **[Installing the firmware (Web Flasher)](Web-Flasher)**
 - **[The Android app](Android-app)**
+- **[Setup from a browser](Web-setup)**
 - **[Device setup](Device-setup)**
 - **[xDrip over Bluetooth](xDrip-OBB)**
 - **[xDrip Mi Band](Mi-Band-2)**
