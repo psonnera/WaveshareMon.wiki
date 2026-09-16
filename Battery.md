@@ -1,8 +1,13 @@
 # Battery
 
 The boards run from a single-cell **3.7 V lithium-polymer battery** plugged into the **BAT**
-socket (a 2-pin **MX1.25** connector, 1.25 mm pitch) next to the USB-C port, and charge it over
-USB-C. Waveshare sells the board with or without a cell; its own cell is a **502535** (5.0 × 25 ×
+socket next to the USB-C port, and charge it over USB-C.
+
+**The connector is the 2-pin, 1.25 mm pitch type** — sold as **"JST 1.25 mm"**, **MX1.25** or
+Molex PicoBlade (51021). That is what to look for when buying a cell: the common **JST PH (2.0 mm)**
+and **JST XH (2.5 mm)** plugs found on many hobby cells do **not** fit, and neither do the
+1.0 mm ones. Adapter leads between these families exist if you already own a cell with another
+plug; check the polarity again after adapting. Waveshare sells the board with or without a cell; its own cell is a **502535** (5.0 × 25 ×
 35 mm, 400–500 mAh). The connector and the bay are the same on the three boards.
 
 ![BAT connector polarity and the MX1.25 plug](images/battery.png)
@@ -31,7 +36,8 @@ the wires.
 ## Which cell fits
 
 Use a cell **with a protection board** (over-discharge / over-charge protection, which nearly
-all small LiPo cells have) and 2 wires; a 3-wire cell (with a temperature sensor) works too if
+all small LiPo cells have), 2 wires and the **1.25 mm ("JST 1.25" / MX1.25) plug** described
+above; a 3-wire cell (with a temperature sensor) works too if
 the third wire is left unconnected. The bay inside the case is about **28 × 43 mm and 6 mm
 deep**, so cells larger than the vendor's fit:
 
