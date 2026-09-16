@@ -58,13 +58,18 @@ see the next section.
 If the phone forgot the device (you pressed **Forget**, cleared the Bluetooth data, changed
 phone) the device's stored bond is stale: the connection ends with `pairing failed`. Open
 **Pairing mode** on the bridge screen again: the device drops the stale bond by itself and
-pairs afresh within a minute. Conversely, if the device was factory-reset (or `unbond` was typed
-on its serial console) while the phone still lists it, **Forget** it in the bridge screen (or in
-the phone's Bluetooth settings) before pairing again, otherwise Android silently refuses the new
-pairing and removes the old bond only after a timeout.
+pairs afresh within a minute. The other way round used to be the awkward case: a device that
+was factory-reset, flashed with **Erase device** or `unbond`ed had lost its keys while the phone
+still held the old bond, and Android silently refused the new pairing until you pressed
+**Forget** in its Bluetooth settings. The firmware now avoids it: **after any of those the device
+takes a new Bluetooth address** (its name does not change), so the phone sees a new device and
+pairs afresh. The old entry stays in the phone's Bluetooth list as a harmless leftover; remove it
+whenever you like. The bridge screen's bonded list and the saved device address in the app are
+refreshed by scanning and connecting again. Re-flashing *without* Erase device keeps the address
+and the bonds, so nothing changes for the phone.
 
 The serial command `unbond` forgets the phone on the device's side without touching the
-settings.
+settings, and reboots the device under a new address.
 
 ## xDrip Mi Band: `xDrip: not paired`, `auth FAILED`, `no reading`
 

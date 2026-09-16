@@ -83,7 +83,7 @@ warning** and **Test alarm** (play the sounds at the configured volumes), **Setu
 [xDrip Mi Band](Mi-Band-2)), **Reset xDrip4iOS password** (the next iPhone gets a fresh one, see
 [xDrip4iOS](xDrip4iOS)), **Update firmware** (see
 [Web Flasher → Updating later](Web-Flasher#updating-later-from-the-app-over-wi-fi)), **Reboot**
-and **Factory reset** (clears all settings and Bluetooth bonds, then reboots into permanent
+and **Factory reset** (clears all settings and Bluetooth bonds, gives the device a new Bluetooth address so phones pair afresh, then reboots into permanent
 setup mode).
 
 ## Device info and log

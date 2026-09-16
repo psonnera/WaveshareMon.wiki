@@ -52,4 +52,6 @@ inside the device, so the app and the page can be used interchangeably.
 - The access point costs battery; setup mode is not meant to stay on. A configured device leaves
   it on schedule.
 - Firefox and some Android phones do not open the captive page automatically: type the address.
+- Windows can take a minute to list a network that has just appeared (its list is a cache):
+  open the Wi-Fi list again, or turn Wi-Fi off and on, and the device's network shows up.
   If the phone leaves the network because it "has no Internet", tell it to stay connected.

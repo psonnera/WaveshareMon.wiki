@@ -29,7 +29,9 @@ turns to `xDrip4iOS: waiting` and the first reading follows.
 The password stays on both sides. It is shown on the setup page and in the Android app (the
 device info), for the day you need to enter it by hand — for example after the app was
 reinstalled. **Reset xDrip4iOS password** (setup page, app, or serial `x4iforget`) clears it;
-remove the device in xDrip4iOS and add it again afterwards.
+remove the device in xDrip4iOS and add it again afterwards. The same applies after a factory
+reset, an *Erase device* flash or `unbond`: the device then also has a new Bluetooth address,
+and the app matches a known device by address.
 
 ## What the device receives
 

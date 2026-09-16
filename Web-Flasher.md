@@ -59,7 +59,9 @@ up): simply flash again.
    **Connect**.
 
 4. On a first installation, choose **Erase device**: this clears any previous settings and
-   Bluetooth bonds. When re-flashing a newer version later you can keep them.
+   Bluetooth bonds, and the device starts under a new Bluetooth address so that a phone which
+   still remembers it pairs afresh. When re-flashing a newer version later you can keep them:
+   address, settings and pairings survive.
 
 5. Confirm and wait — flashing takes about a minute. Do not unplug the board.
 

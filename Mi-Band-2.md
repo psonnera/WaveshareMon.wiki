@@ -52,11 +52,14 @@ times, then returns to the 5-minute grid. A short press on **PWR** opens a windo
 
 ## The Bluetooth address
 
-In this mode the device uses a **separate Bluetooth address**: its public address with the top
-two bits of the first byte set (for example `70:04:…` becomes `F0:04:…`). Phones cache the
+In this mode the device uses a **separate Bluetooth address** (a static random address of its
+own, distinct from the one it uses for the setup service and the bridge). Phones cache the
 service table of a bonded address, and the table of the other modes would hide the Mi Band
 services from xDrip. The [setup app](Android-app) still finds the device by its service UUID
-and lists it as `MI Band 2`.
+and lists it as `MI Band 2`. The address shown in the device info is the one to give xDrip if
+the automatic search does not find the band. A factory reset, an *Erase device* flash or
+`unbond` change the address: clear the **Mac address** field in xDrip afterwards so that it
+searches again.
 
 ## Forgetting the key
 
