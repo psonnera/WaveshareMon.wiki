@@ -85,6 +85,8 @@ sleep (`sleep 287s (ok, new)`).
 
 ## What to expect from the battery
 
+(Which cell fits, and the connector polarity to check before plugging one in: see [Battery](Battery).)
+
 No figures here — they depend on the source, the signal quality and how often the screen
 changes — but qualitatively:
 

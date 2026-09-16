@@ -17,6 +17,7 @@
 - [LibreLinkUp](LibreLinkUp)
 - [Display & alarms](Display-and-alarms)
 - [Power & buttons](Power)
+- [Battery](Battery)
 - [Troubleshooting](Troubleshooting)
 
 **Develop**
