@@ -9,9 +9,9 @@ is for those who want to compile the firmware or the Android app themselves.
 ### Requirements
 
 - **Arduino IDE 2.x** or **arduino-cli**.
-- The **esp32** board package by Espressif, version **2.0.16** (Boards Manager URL
-  `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`).
-  The 3.x core is not used yet.
+- The **esp32** board package by Espressif, version **3.3.x** (built with 3.3.11; Boards Manager
+  URL `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`).
+  The 2.x core no longer builds the firmware.
 - Libraries (Library Manager): **NimBLE-Arduino 2.x** (built with 2.3.2 — 1.x does not
   compile), **GxEPD2** (tested with 1.6.9; accept its dependencies Adafruit GFX and Adafruit
   BusIO), **ArduinoJson 7**. **mbedTLS** (AES for the Mi Band authentication, TLS for the cloud
@@ -57,7 +57,9 @@ Scripts\build.ps1 -DebugLevel debug -ExtraFlags "-DCONFIG_BT_NIMBLE_LOG_LEVEL=0"
 ```
 
 See `Scripts/README.md` in the repository for the prerequisites (`arduino-cli core install
-esp32:esp32@2.0.16`, `arduino-cli lib install NimBLE-Arduino GxEPD2 ArduinoJson`).
+esp32:esp32@3.3.11` into `%LOCALAPPDATA%\Arduino15-v3`, the data directory the script prefers so
+that another project's 2.x core can stay in the default one; `arduino-cli lib install
+NimBLE-Arduino GxEPD2 ArduinoJson`).
 
 **Build number and updates.** `Binaries\WS_ePaper154G\update.inf` holds the build number
 (`YYYYMMDDnn`). The script compiles it into the firmware as `WSMON_BUILD`; `-Release` bumps it.
