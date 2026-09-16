@@ -46,14 +46,24 @@ in the cycle: do not leave it in setup mode on battery.
 
 ## The buttons
 
-Both buttons wake a sleeping device; the response is immediate, before the radios start.
+![The two side buttons: BOOT (gear symbol) above, POWER (power symbol) below](images/buttons.png)
+
+The two buttons sit on the side of the case, below the TF card slot: **BOOT** carries a gear
+symbol (⚙), **PWR** the power symbol (⏻). Waveshare documents two hardware functions — hold BOOT
+while powering on to enter the download mode, and PWR as the software-controlled power switch
+on battery — and the firmware builds on them. Both buttons wake a sleeping device; the response
+is immediate, before the radios start.
 
 | Button | Press | Action |
 |---|---|---|
-| **BOOT** | short | **snooze** the active alarm (also while the sound plays; repeated presses extend it) |
-| **BOOT** | hold 3 s | **setup mode** on / off |
-| **PWR** | short | **wake up and fetch now** — a radio window opens at once |
-| **PWR** | hold 2 s | **power off** |
+| **BOOT** ⚙ | short | **snooze** the active alarm (also while the sound plays; repeated presses extend it) |
+| **BOOT** ⚙ | hold 3 s | **setup mode** on / off |
+| **BOOT** ⚙ | held while plugging the USB cable in | **download mode** of the chip, for flashing when no port shows up (hardware, see [Web Flasher](Web-Flasher)) |
+| **PWR** ⏻ | short | **wake up and fetch now** — a radio window opens at once; when the device is off, **power on** |
+| **PWR** ⏻ | hold 2 s | **power off** |
+
+On the ESP32-C6 board only **PWR** can wake the chip from deep sleep (BOOT is not on a wake-capable
+pin there): use PWR to wake it, then hold BOOT for setup mode.
 
 **Power off** is a deeper state than the sleep of the cycle: nothing wakes the device but a
 press on PWR, the USB port is released, and on battery the board really cuts its power. The

@@ -68,8 +68,9 @@ warning**, **Test alarm**).
 
 ## The buttons
 
-The board has two buttons; both wake a sleeping device. The **BOOT** button (labelled BOOT, next
-to the USB port) is the one used in normal operation:
+The board has two side buttons, below the TF card slot: **BOOT** with the gear symbol (⚙, the
+upper one) and **PWR** with the power symbol (⏻, the lower one). Both wake a sleeping device
+(on the ESP32-C6 board only PWR does). BOOT is the one used in normal operation:
 
 - **Short press** — **snooze** the active alarm for *Snooze* minutes (30 by default), also while
   the sound is still playing. Press again within 2 seconds to extend: 2×, 3×, 4× the snooze

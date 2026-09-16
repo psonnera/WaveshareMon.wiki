@@ -45,9 +45,10 @@ between them; every page sends only the settings you changed with **Save to devi
 | **Alarms** | Alarms on/off, warning and alarm thresholds, no-readings warning, volumes, repeat and snooze. |
 | **Device settings** | Device name, POSIX time zone, the commands (Refresh display, Snooze, Test warning, Test alarm, Setup mode off, Forget Mi Band key, Reset xDrip4iOS password, Update firmware, Reboot, Factory reset), the raw device info and the device log streamed live while connected. |
 
-When a newer firmware is published in the repository, the device card on the home screen says
-*Firmware update available: build …* and shows an **Update firmware** button. Nothing is
-installed until you tap it; see [Web Flasher → Updating later](Web-Flasher#updating-later-from-the-app-over-wi-fi).
+**Check for update** on the device card asks the repository for the newest firmware of the
+device's board. A newer one shows as *Firmware update available: build …* with an **Update
+firmware** button; nothing is checked or installed without a tap. See
+[Web Flasher → Updating later](Web-Flasher#updating-later-from-the-app-over-wi-fi).
 
 ## The Bluetooth bridge screen
 

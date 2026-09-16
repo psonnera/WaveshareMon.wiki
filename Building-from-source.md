@@ -12,14 +12,19 @@ is for those who want to compile the firmware or the Android app themselves.
 - The **esp32** board package by Espressif, version **3.3.x** (built with 3.3.11; Boards Manager
   URL `https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json`).
   The 2.x core no longer builds the firmware.
-- Libraries (Library Manager): **NimBLE-Arduino 2.x** (built with 2.3.2 — 1.x does not
-  compile), **GxEPD2** (tested with 1.6.9; accept its dependencies Adafruit GFX and Adafruit
+- Libraries (Library Manager): **NimBLE-Arduino 2.5.x** (built with 2.5.1; 2.3.x does not link
+  on the ESP32-C6, 1.x does not compile), **GxEPD2** (tested with 1.6.9; accept its dependencies Adafruit GFX and Adafruit
   BusIO), **ArduinoJson 7**. **mbedTLS** (AES for the Mi Band authentication, TLS for the cloud
   sources) is part of the ESP32 core; nothing to install.
 
 ### Board settings
 
-**Tools → Board → ESP32 Arduino → ESP32S3 Dev Module**, then:
+The board is chosen at compile time with one define, which `Scripts\build.ps1 -Target` passes
+(`WSMON_BOARD_S3_4C`, the default without any define, `WSMON_BOARD_S3_BW`, `WSMON_BOARD_C6_BW`;
+see `Board.h`). In the IDE, add the define for a black-and-white board at the top of
+`Board.h` or in a `build_opt.h`.
+
+For the two **ESP32-S3** boards: **Tools → Board → ESP32 Arduino → ESP32S3 Dev Module**, then:
 
 | Option | Value |
 |---|---|
@@ -29,6 +34,11 @@ is for those who want to compile the firmware or the Android app themselves.
 | Flash Size | 8MB (64Mb) |
 | Partition Scheme | 8M with spiffs (3MB APP/1.5MB SPIFFS) |
 | PSRAM | OPI PSRAM |
+
+For the **ESP32-C6** board: **ESP32C6 Dev Module**, USB CDC On Boot enabled, Flash Mode QIO,
+Flash Size 16MB, Partition Scheme *Custom* with the core's `default_16MB` table (the build script
+passes `build.partitions=default_16MB`; in the IDE copy that CSV next to the sketch as
+`partitions.csv` — and remove it again before an S3 build).
 
 Get the source (`git clone https://github.com/psonnera/WaveshareMon.git` or the ZIP from the
 green **Code** button; keep the folder named `WaveshareMon`), open `WaveshareMon.ino`, pick the
@@ -49,17 +59,19 @@ bundled with the Arduino IDE), compiles with the FQBN above and exports the bina
 `Binaries\WS_ePaper154G\`:
 
 ```
-Scripts\build.bat                  test build
-Scripts\build.ps1 -Port COM4       build and flash
+Scripts\build.bat                  test build of the default target (four-colour S3)
+Scripts\build.ps1 -Target All      the three images (S3_4C, S3_BW, C6_BW)
+Scripts\build.ps1 -Port COM4       build and flash (one target)
 Scripts\build.ps1 -Release         build and bump the version file read by the Web Flasher
 Scripts\build.ps1 -DebugLevel debug -ExtraFlags "-DCONFIG_BT_NIMBLE_LOG_LEVEL=0"
                                    build with the NimBLE host traces (pairing debugging)
 ```
 
-See `Scripts/README.md` in the repository for the prerequisites (`arduino-cli core install
-esp32:esp32@3.3.11` into `%LOCALAPPDATA%\Arduino15-v3`, the data directory the script prefers so
-that another project's 2.x core can stay in the default one; `arduino-cli lib install
-NimBLE-Arduino GxEPD2 ArduinoJson`).
+See `Scripts/README.md` in the repository for the prerequisites: the core and the libraries go
+into `%LOCALAPPDATA%\Arduino15-v3` and `%LOCALAPPDATA%\Arduino15-v3\user`, the directories the
+script prefers, so that another project's 2.x core and older libraries can stay in the default
+ones (`arduino-cli core install esp32:esp32@3.3.11`, `arduino-cli lib install NimBLE-Arduino
+GxEPD2 ArduinoJson`).
 
 **Build number and updates.** `Binaries\WS_ePaper154G\update.inf` holds the build number
 (`YYYYMMDDnn`). The script compiles it into the firmware as `WSMON_BUILD`; `-Release` bumps it.
@@ -73,6 +85,7 @@ but the serial `update` command still installs the published build.
 | File | Role |
 |---|---|
 | `WaveshareMon.ino` | setup/loop, BOOT and PWR buttons, Bluetooth bring-up per source |
+| `Board.h`, `BoardPower.*` | the three boards: pins, panel type, power switches (GPIO holds on the S3, TCA9554 expander on the C6), deep-sleep wake pins |
 | `PowerCycle.*` | wake classification, radio window, deep-sleep scheduling, RTC-memory status |
 | `BleObbClient.*` | OBB receiver: scan → connect → bond → Status read → Glucose/Alarm/Status-line subscriptions |
 | `BleMiBand.*` | Mi Band 2 emulation: Huami GATT services, AES authentication with xDrip's key, `BG:` alert parsing |

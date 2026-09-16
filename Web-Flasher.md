@@ -47,7 +47,12 @@ up): simply flash again.
 
 1. Open the Web Flasher page: **https://psonnera.github.io/WaveshareMon/Flasher/**
 
-2. The page shows the firmware version that will be installed. Click **Install**.
+2. Pick the card for your panel: **four-colour** (ESP32-S3-ePaper-1.54G) or **black-and-white**
+   (ESP32-S3-ePaper-1.54 and ESP32-C6-ePaper-1.54 share one card; the flasher reads the chip and
+   picks the matching image). The card shows the firmware version that will be installed. Click
+   **Install**. The two S3 boards have the same pins, so the wrong panel image does no harm: the
+   device then shows garbage and says *wrong firmware image* in its log and device info — flash the
+   other card.
 
 3. A popup lists the serial ports of your computer. Select the board's port and click
    **Connect**.
@@ -68,10 +73,11 @@ an Android phone, with **[Setup from a browser](Web-setup)**.
 The cable is only needed once. Afterwards the device updates itself from this repository, but
 **only when you ask**: the device never downloads anything on its own.
 
-1. While the app is connected it compares the device's build number with the newest one in the
-   repository (once an hour). A newer build shows on the home screen as *Firmware update
-   available: build …* with an **Update firmware** button (the same command is on the
-   **Device settings** page).
+1. With the app connected, tap **Check for update** on the home screen: the phone reads the
+   newest build number from the repository (for the device's own board) and compares it with the
+   device's. A newer build shows as *Firmware update available: build …* with an **Update
+   firmware** button (the same command is on the **Device settings** page); otherwise the home
+   screen says *Firmware up to date*. Nothing is checked or installed without a tap.
 2. Tap it. A device that reads its glucose over **Bluetooth** (xDrip through the phone, Mi Band)
    asks for a **Wi-Fi network** first: it joins it for the download only and is back on
    Bluetooth after the restart. The network stays stored, so the next update needs no typing. A

@@ -1,9 +1,12 @@
 # WaveshareMon
 
-A small **e-paper glucose monitor** for the bedside table or the desk, built on the
-**Waveshare ESP32-S3-ePaper-1.54G** (ESP32-S3, 1.54" four-colour e-paper, 200×200 pixels,
-LiPo battery). It shows the current glucose, trend arrow, delta, reading age, a 2-hour graph and
-raises high/low alarms.
+A small **e-paper glucose monitor** for the bedside table or the desk, built on the Waveshare
+1.54" e-paper boards (200×200 pixels, LiPo battery): the **ESP32-S3-ePaper-1.54G** (four-colour
+panel), the **ESP32-S3-ePaper-1.54** (black and white) and the **ESP32-C6-ePaper-1.54** (black
+and white, ESP32-C6). It shows the current glucose, trend arrow, delta, reading age, a 2-hour
+graph and raises high/low alarms. One firmware image per board, same features on all three; on
+the black-and-white panels the yellow warning band becomes a light dot pattern and the red alarm
+band white-on-black, and the screen refreshes in 2 s instead of 20.
 
 ![WaveshareMon main screen](images/waveshare-main.jpg)
 
@@ -38,7 +41,7 @@ Chosen from the Android app during [Device setup](Device-setup):
 
 ## What you need
 
-- A **Waveshare ESP32-S3-ePaper-1.54G** board (with or without the optional battery/case).
+- One of the three **Waveshare 1.54" e-paper boards** above (with or without the optional battery/case).
 - A computer with **Chrome or Edge** to flash the firmware from the [Web Flasher](Web-Flasher).
 - To configure it (the board has no buttons for that): either an **Android phone** with the
   companion **WaveShareMon** app ([Android app](Android-app)), or **any browser** — the device
