@@ -52,7 +52,8 @@ up): simply flash again.
    picks the matching image). The card shows the firmware version that will be installed. Click
    **Install**. The two S3 boards have the same pins, so the wrong panel image does no harm: the
    device then shows garbage and says *wrong firmware image* in its log and device info — flash the
-   other card.
+   other card. The **ESP32-C6 image has not been tried on a C6 board yet** (the author only has
+   the two S3 boards): expect rough edges and please report what you see.
 
 3. A popup lists the serial ports of your computer. Select the board's port and click
    **Connect**.

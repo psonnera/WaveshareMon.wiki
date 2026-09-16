@@ -35,7 +35,8 @@ For the two **ESP32-S3** boards: **Tools → Board → ESP32 Arduino → ESP32S3
 | Partition Scheme | 8M with spiffs (3MB APP/1.5MB SPIFFS) |
 | PSRAM | OPI PSRAM |
 
-For the **ESP32-C6** board: **ESP32C6 Dev Module**, USB CDC On Boot enabled, Flash Mode QIO,
+For the **ESP32-C6** board (image built but not yet run on hardware — the author has no C6
+board): **ESP32C6 Dev Module**, USB CDC On Boot enabled, Flash Mode QIO,
 Flash Size 16MB, Partition Scheme *Custom* with the core's `default_16MB` table (the build script
 passes `build.partitions=default_16MB`; in the IDE copy that CSV next to the sketch as
 `partitions.csv` — and remove it again before an S3 build).

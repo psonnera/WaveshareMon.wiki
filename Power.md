@@ -63,7 +63,8 @@ is immediate, before the radios start.
 | **PWR** ⏻ | hold 2 s | **power off** |
 
 On the ESP32-C6 board only **PWR** can wake the chip from deep sleep (BOOT is not on a wake-capable
-pin there): use PWR to wake it, then hold BOOT for setup mode.
+pin there): use PWR to wake it, then hold BOOT for setup mode. (The C6 image has not been tried
+on hardware yet.)
 
 **Power off** is a deeper state than the sleep of the cycle: nothing wakes the device but a
 press on PWR, the USB port is released, and on battery the board really cuts its power. The

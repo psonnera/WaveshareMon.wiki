@@ -8,6 +8,11 @@ graph and raises high/low alarms. One firmware image per board, same features on
 the black-and-white panels the yellow warning band becomes a light dot pattern and the red alarm
 band white-on-black, and the screen refreshes in 2 s instead of 20.
 
+> **Board status.** The two ESP32-S3 boards are the ones the firmware is developed and tested
+> on. The **ESP32-C6 image is built from the same code but has not run on a C6 board yet** (the
+> author has none): it is published for early adopters, and reports are welcome on the
+> [issue tracker](https://github.com/psonnera/WaveshareMon/issues).
+
 ![WaveshareMon main screen](images/waveshare-main.jpg)
 
 > **Based on [M5_NightscoutMon](https://github.com/mlukasek/M5_NightscoutMon) by Martin
