@@ -37,22 +37,19 @@ the wires.
 
 Use a cell **with a protection board** (over-discharge / over-charge protection, which nearly
 all small LiPo cells have), 2 wires and the **1.25 mm ("JST 1.25" / MX1.25) plug** described
-above; a 3-wire cell (with a temperature sensor) works too if
-the third wire is left unconnected. The bay inside the case is about **28 × 43 mm and 6 mm
-deep**, so cells larger than the vendor's fit:
+above. The stock cell is a **502535** (5.0 × 25 × 35 mm, 400 mAh). The bay inside the case is
+about 28 × 43 mm, so there is a little room for a larger cell, but not much:
 
-| Model | Size (T × W × L, mm) | Capacity | Notes |
+| Model | Size (T × W × L, mm) | Capacity | Fit |
 |---|---|---|---|
-| **602540** | 6.0 × 25 × 40 | 550–600 mAh | Best fit. Rated 550 mAh at 6.0 × 25 × 40 including the protection board by some sellers, 600 mAh by others. |
-| 602535 | 6.0 × 25 × 35 | 500 mAh | 5 mm shorter, leaving room for the wires. |
-| 502540 | 5.0 × 25 × 40 | 500 mAh | Leaves 1 mm of room in thickness. Also sold as a 3-wire version with a temperature sensor. |
-| 502535 | 5.0 × 25 × 35 | 400 mAh | The vendor's cell; it fits, obviously. |
-| 582728 | 5.8 × 27 × 28 | 400 mAh | 3-wire version with sensor. Short and wide; only worth it if length is tight. |
-| 502040 / 402040 | 5 or 4 × 20 × 40 | 280–450 mAh | Less capacity than the options above. |
+| **502535** (stock) | 5.0 × 25 × 35 | 400 mAh | The vendor's cell. |
+| **602535** | 6.0 × 25 × 35 | 500 mAh (+25 %) | **Best upgrade.** Same outline as the stock cell, only 1 mm thicker. |
+| 502540 | 5.0 × 25 × 40 | 500 mAh (+25 %) | Same capacity, but 5 mm longer instead of thicker. Only fits if the wires leave the cell to the right, towards the connector, instead of looping along the bottom. |
 
 Model numbers encode the size: the first digit is the thickness in millimetres, the next two the
 width and the last two the length. Check the seller's dimensions *including* the protection
-board and the wire exit, which add a millimetre or two.
+board and the wire exit, which add a millimetre or two; anything longer than 40 mm or thicker
+than 6 mm will not close in the case.
 
 ## Charging and what to expect
 
