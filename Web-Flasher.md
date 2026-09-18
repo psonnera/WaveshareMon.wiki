@@ -71,6 +71,17 @@ up): simply flash again.
 Continue with the **[Android app](Android-app)** and **[Device setup](Device-setup)**, or, without
 an Android phone, with **[Setup from a browser](Web-setup)**.
 
+## From an Android phone
+
+No computer at hand? The Android app has **Install firmware (USB)** on its home screen: plug the
+board into the phone with a **USB-OTG** cable or adapter (the board's native USB port appears to
+the phone as a serial device; Android may offer to open the app when it is plugged in), choose
+the panel of the board — four-colour, or black-and-white for either the S3 or the C6 board (the
+app reads the chip and picks the right image) — and press **Install**. It downloads the same
+images as this page, writes them and verifies them, blanks the settings on a first install
+(*Erase settings and pairing*, ticked by default) and restarts the board in setup mode, ready for
+**Connection › Scan** in the same app. Do not unplug the cable while the progress bar moves.
+
 ## Updating later: from the app, over Wi-Fi
 
 The cable is only needed once. Afterwards the device updates itself from this repository, but

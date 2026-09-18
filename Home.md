@@ -47,7 +47,9 @@ Chosen from the Android app during [Device setup](Device-setup):
 ## What you need
 
 - One of the three **Waveshare 1.54" e-paper boards** above (with or without the optional battery/case; see [Battery](Battery) before plugging a cell in).
-- A computer with **Chrome or Edge** to flash the firmware from the [Web Flasher](Web-Flasher).
+- A computer with **Chrome or Edge** to flash the firmware from the [Web Flasher](Web-Flasher),
+  or an Android phone with a USB-OTG cable: the app's **Install firmware (USB)** flashes the
+  board too ([Web Flasher → From an Android phone](Web-Flasher#from-an-android-phone)).
 - To configure it (the board has no buttons for that): either an **Android phone** with the
   companion **WaveShareMon** app ([Android app](Android-app)), or **any browser** — the device
   opens a Wi-Fi setup page while in setup mode ([Setup from a browser](Web-setup)). The
