@@ -66,6 +66,8 @@ phone reconnects cleanly.
 - **`xDrip4iOS auth FAILED` in the log.** The app holds a different password (reinstalled app,
   another iPhone). Reset the password on the device and add the device again in the app.
 - **`xDrip4iOS: waiting` but no reading.** The phone had no new reading to send: xDrip4iOS pushes
-  when it receives one from the sensor. Check the app itself has data.
+  when it receives one from the sensor. Check the app itself has data. (Builds before
+  2026-09-18 also stopped advertising while the Android setup app was connected, which kept the
+  iPhone out; update the firmware if you see this with the app open.)
 - The device shows up as `M5Stack WaveshareMon-XXXX` in every Bluetooth scanner in this mode,
   including the Android app; that is expected.
