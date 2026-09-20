@@ -46,16 +46,19 @@ confirm it. With the device awake (press **PWR** shortly if it sleeps) and withi
    ![Pairing request notification](images/pair-notification.png)
    ![First pairing dialog](images/pair-dialog-1.png)
 
-4. **Android 11 asks a second time.** A new *Pairing request* notification appears right after
-   the first *Pair*; open it and tap **Pair** again. The first prompt is Android's consent to
-   the incoming request, the second is the pairing confirmation itself — the bond only
-   completes after both.
+4. **The phone then asks for the PIN.** A second *Pairing request* notification appears right
+   after the first *Pair*; open it and type the **6-digit code shown on the device's screen** —
+   `PIN 123456` in the setup box of the status page, or a *Pairing code* page if the device was
+   already showing readings — then tap **OK**. The first prompt is Android's consent to the
+   incoming request; the PIN makes the bond *authenticated*, which is what lets the device
+   reconnect silently after every sleep (see
+   [Troubleshooting](Troubleshooting#reconnecting-asks-to-pair-again)).
 
-   ![Second pairing dialog](images/pair-dialog-2.png)
+   ![PIN dialog](images/pair-dialog-pin.png)
 
-5. Both prompts must be confirmed within **30 seconds** of the device connecting (both sides
-   time out after 30 s); if you were too slow, press **Pairing mode** again and repeat — the
-   device retries every 30 seconds while it is awake.
+5. Both steps must be done within **30 seconds** of the device connecting (both sides time out
+   after 30 s); if you were too slow, press **Pairing mode** again and repeat — the device
+   retries every 30 seconds while it is awake.
 
 When it works, the bridge's log shows `bond state … BONDED`, `subscribe 0002` and the reading it
 pushed, the device log shows `time set by phone` and `xDrip connected`, the Bluetooth icon in

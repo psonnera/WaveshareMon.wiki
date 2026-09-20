@@ -25,11 +25,14 @@ ROM bootloader stays up): flash again.
 
 ## Pairing prompts
 
-Android asks for the pairing consent with a **"Pairing request" notification**; opening it shows
-a dialog with **Pair**. On **Android 11** the consent is asked **twice**: right after the first
-*Pair*, a second *Pairing request* notification appears and must be confirmed as well. Both
-must be done within **30 seconds** of the device connecting — the device shows `pairing failed`
-in its log and retries 30 seconds later, and the bridge shows `bond state … not bonded`.
+Android asks for the pairing with a **"Pairing request" notification**; opening it shows a
+dialog with **Pair**. For the Bluetooth bridge source a second *Pairing request* follows at once
+and asks for the **PIN shown on the device's screen**: `PIN 123456` in the setup box of the
+status page, or a *Pairing code* page when the device was already showing readings (the code
+changes at every boot). The other sources pair with a plain consent, which **Android 11** asks
+**twice**. Everything must be done within **30 seconds** of the device connecting — the device
+shows `pairing failed` in its log and retries 30 seconds later, and the bridge shows
+`bond state … not bonded`.
 
 If you keep missing the window: open the notification shade before pressing **Pairing mode**,
 so that the notifications are one tap away.
@@ -48,9 +51,13 @@ so that the notifications are one tap away.
 
 ## Reconnecting asks to pair again
 
-It should not: after a wake or a reboot the device starts the encryption with the stored key
-before Android sends its own security request, and the link is up within a couple of seconds
-without any prompt. If a fresh *Pairing request* appears anyway, the phone has lost the bond —
+It should not: the bond made with the PIN is authenticated, so the security request Android
+sends at every reconnect is answered by encrypting the link with the stored key, and the link is
+up within a couple of seconds without any prompt. (A Just Works bond cannot do that: Android asks
+for an authenticated link, the device would start a fresh pairing and the phone would drop it
+after 30 seconds together with the bond. That is why a device paired by a firmware older than
+the passkey pairing drops its old bond at boot and asks to pair once more: put it in setup mode
+and pair again.) If a fresh *Pairing request* appears anyway later, the phone has lost the bond —
 see the next section.
 
 ## The two sides disagree about the bond

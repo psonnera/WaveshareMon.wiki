@@ -30,9 +30,11 @@ links at the same time. It resumes as soon as you disconnect.
    address and signal strength.
 2. Tap the device. The app connects, reads the **device info** and then the **configuration**.
 3. The configuration is protected: the first time, Android asks to **pair** with the device.
-   Confirm the *Pairing request* — on Android 11 it asks **twice** in a row, and both prompts
-   must be confirmed within 30 seconds (see [Troubleshooting](Troubleshooting#pairing-prompts)).
-   The bond is kept, later connections need no confirmation.
+   Confirm the *Pairing request*; a device set to the *xDrip / AAPS through the phone* source
+   (the default) then asks for the **6-digit PIN shown on its screen** (`PIN 123456` under the
+   setup box), other sources ask a plain consent (twice on Android 11). Both steps within
+   30 seconds (see [Troubleshooting](Troubleshooting#pairing-prompts)). The bond is kept, later
+   connections need no confirmation.
 4. Choose the **Data source**: the screen keeps only the fields that source uses and shows a
    hint for it. Edit the fields and press **Save to device**. Only the changed settings are sent; the
    device saves and applies them at once (Wi-Fi reconnects, the display refreshes).
